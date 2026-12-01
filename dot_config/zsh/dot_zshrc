@@ -1,16 +1,5 @@
-# === OS Specific
-
-source /usr/share/cachyos-zsh-config/cachyos-config.zsh
-
-compinit -d "$XDG_CACHE_HOME"/zsh/zcompdump-"$ZSH_VERSION"
-
-# ===
-export ZSH="$XDG_DATA_HOME/oh-my-zsh"
+export HISTCONTROL=ignoreboth
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
-
-export ENCORE_INSTALL="$HOME/.encore"
-
-export PATH="$ENCORE_INSTALL/bin:$HOME/.opencode/bin:$PATH"
 
 # bun completions
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
@@ -20,10 +9,11 @@ export PATH="$ENCORE_INSTALL/bin:$HOME/.opencode/bin:$PATH"
 # ZSH_THEME="cloud"
 ZSH_THEME="daveverwer"
 
-# source $ZSH/oh-my-zsh.sh # should be after zsh env variables
+source $ZSH/oh-my-zsh.sh
 
-# CASE_SENSITIVE="true"
-# HYPHEN_INSENSITIVE="true" # to use hyphen-insensitive completion, [case-sensitivity must be off. _ and - will be interchangeable]
+# === OS Specific
+compinit -d "$XDG_CACHE_HOME"/zsh/zcompdump-"$ZSH_VERSION"
+
 
 zstyle ':omz:update' frequency 13 # how often to check for updates
 
@@ -32,11 +22,15 @@ autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^X^E' edit-command-line
 
+source /usr/share/zsh/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh
+source /usr/share/doc/pkgfile/command-not-found.zsh
+
 # ================================================
+# unsetopt nocorrent
+ENABLE_CORRECTION="false"
 DISABLE_MAGIC_FUNCTIONS="true" # if pasting urls and other text is messed up
 # DISABLE_LS_COLORS="true" # to colors are messed up
 # DISABLE_AUTO_TITLE="true" # disables automatic title setting
-# ENABLE_CORRECTION="true" # enable command auto-correction
 
 # Would you like to use another custom folder than $ZSH/custom?
 # ZSH_CUSTOM=/path/to/new-custom-folder
@@ -46,8 +40,11 @@ DISABLE_MAGIC_FUNCTIONS="true" # if pasting urls and other text is messed up
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(
-  # git
+#
+[[ -z "${plugins[*]}" ]] && plugins=(
+  git
+  fzf
+  extract
   # rust
   # bun
   # sudo
@@ -83,7 +80,19 @@ if type clipcat-menu >/dev/null 2>&1; then
   bindkey -s '^\' "^Q clipcat-menu --finder=builtin insert ^J"
 fi
 
-alias wget=wget --hsts-file="$XDG_DATA_HOME"/wget-hsts
+alias wget=wget --hsts-file="$XDG_DATA_HOME/wget-hsts"
+
+alias make="make -j`nproc`"
+alias ninja="ninja -j`nproc`"
+alias rmpkg="sudo pacman -Rsn"
+alias cleanch="sudo pacman -Scc"
+
+# Get the error messages from journalctl
+alias jctl="journalctl -p 3 -xb"
+
+# Recent installed packages
+alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"
+
 
 # facility aliases
 alias tui-browser="carbonyl --zoom=300 --bitmap"
@@ -102,6 +111,8 @@ alias chromium="brave"
 alias unpack="ouch"
 
 alias pdm=podman
+
+
 
 # function unpack() {
 #     if [[ -f $1 ]]; then
@@ -140,4 +151,3 @@ function nicemount() { (echo "DEVICE PATH TYPE FLAGS" && mount | awk '$2="";1') 
 # tuning
 eval "$(mise activate zsh)" # environment manager
 eval "$(zoxide init zsh)"
-

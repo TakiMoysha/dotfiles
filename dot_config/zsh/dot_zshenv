@@ -13,11 +13,11 @@ export WAKATIME_HOME="$XDG_CONFIG_HOME/wakatime"
 # use mise for specific env
 # export GOPATH="$XDG_DATA_HOME/go"
 # export UV_INSTALL_DIR="$HOME/linux-home/system/pcl-89/"
-# export CARGO_HOME="$HOME/.cargo"
+export CARGO_HOME="$HOME/.cargo"
 # export RUSTUP_HOME="$HOME/linux-home/system/pcl-89/.local/share/rustup"
 # export BUN_INSTALL="$HOME/linux-home/system/pcl-89/.local/share/bun"
 
-export ZSH="$XDG_DATA_HOME/oh-my-zsh"
+export ZSH="/usr/share/oh-my-zsh"
 export CUDA_CACHE_PATH="$XDG_CACHE_HOME/nv"
 # export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"
 # export MINIKUBE_HOME="$XDG_DATA_HOME/minikube"
@@ -47,7 +47,7 @@ path=(
   $XDG_BIN_HOME
   $HOME/.local/share/mise/shims
   $CARGO_HOME/bin
-  $BUN_INSTALL/bin
+  # $BUN_INSTALL/bin
   $HOME/.opencode/bin
   $HOME/.surrealdb
   $path

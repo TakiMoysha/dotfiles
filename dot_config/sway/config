@@ -133,7 +133,8 @@ bindsym Print           exec $ipc screenshot-region
 bindsym $mod+Print      exec $ipc screenshot-fullscreen
 
 bindsym $ALT+F1         exec --no-startup-id $ipc panel-open clipboard
-bindsym $ALT+F2         exec --no-startup-id nemo
+# bindsym $ALT+F2         exec --no-startup-id nemo
+bindsym $ALT+F2         exec --no-startup-id luciole
 bindsym $ALT+F3         exec --no-startup-id $scripts/neovide
 bindsym $ALT+F4         exec --no-startup-id $ipc panel-toggle noctalia/notes:panel
 
@@ -315,6 +316,9 @@ for_window {
 for_window {
     [app_id="(?i)nemo"] $float
     [app_id="(?i)nemo" title="Open with"] $float
+    [app_id="dev.noctalia.luciole"] $float
+    [app_id="(?i)thunar"] $float
+    [app_id="thunar" title="^Copying.*|^Confirm.*|^File.*|^Create.*|^Select.*"] $float
 }
 
 for_window [app_id="imhex" title="Open Files"] $float
@@ -331,8 +335,6 @@ for_window {
     [app_id="qt6ct"] $float, sticky enable, border normal
     [app_id="xfce-polkit"] $float, sticky enable
     [app_id="blueman-manager"] $float
-    [app_id="(?i)thunar"] $float
-    [app_id="thunar" title="^Copying.*|^Confirm.*|^File.*|^Create.*|^Select.*"] $float
     [app_id="pavucontrol"] $float
 	[app_id="nm-connection-editor$"] $float
 	[app_id="firetools"] $float
@@ -356,8 +358,8 @@ for_window {
     [app_id="peazip"] $float
     [app_id="xarchiver"] $float
 
-    [app_id="vesktop"] $float, move position 800 200, resize set 1080 740 px
-    [app_id="telegram"] $float, move position 900 160, resize set 870 830 px
+    [app_id="vesktop"] $float, move position 600 180, resize set 1240 780 px, border none
+    [app_id="telegram"] $float, move position 900 160, resize set 870 830 px, border none
     [app_id="rquickshare"] $float, move position 900 160, resize set 870 830 px
 
     [app_id="com.github.hluk.copyq"] $float, resize set 800 400, move position 1040 80
@@ -417,7 +419,7 @@ for_window {
     [title="Dropdown Launcher*"] scratchpad show
     [title="Dropdown Launcher*"] resize set width 225
     [title="Dropdown Launcher*"] resize set height 100
-    [title="Dropdown Launcher*"] border pixel 0
+    [title="Dropdown Launcher*"] border none
     [title="Dropdown Launcher*"] move position center	
 }
 
@@ -427,6 +429,7 @@ exec noctalia
 exec --no-startup-id megasync 
 # exec --no-startup-id albert
 # exec_always ulauncher
+exec --no-startup-id opencode service start
 
 exec dbus-daemon --session --address=unix:path=$XDG_RUNTIME_DIR/bus_session_socket
 # exec /usr/bin/Xwayland
